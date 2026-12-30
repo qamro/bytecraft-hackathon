@@ -17,7 +17,7 @@ const formatDate = (t: number) => new Intl.DateTimeFormat('en-GB', {
 export default function App() {
   const [day, setDay] = useState(0)
   const timer = useStartTime()
-  const start = timer.startedAt ?? parseStart(event.startsAt)
+  const start = parseStart(event.startsAt) ?? timer.startedAt
   const date = start === null ? tba : formatDate(start)
   // While the event is live, open on the current day.
   useEffect(() => {
