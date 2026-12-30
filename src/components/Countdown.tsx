@@ -6,7 +6,7 @@ import { Organizer } from './Organizer'
 import { HourTrack } from './HourTrack'
 
 export function Countdown({ active, onPick, timer }: { active: number; onPick: (day: number) => void; timer: ReturnType<typeof useStartTime> }) {
-  const { phase, parts } = useCountdown(timer.startedAt ?? parseStart(event.startsAt), event.durationHours)
+  const { phase, parts } = useCountdown(parseStart(event.startsAt) ?? timer.startedAt, event.durationHours)
   const title = { tba: 'Three days on the clock, waiting for kickoff', upcoming: 'Kickoff in', live: 'The hackathon is live. Time left to build', ended: 'The hackathon has ended. Thank you for building with us.' }[phase]
   const hoursLeft = Math.ceil(parts[0] * 24 + parts[1] + (parts[2] * 60 + parts[3]) / 3600)
   const elapsed = phase === 'ended' ? event.durationHours : phase === 'live' ? event.durationHours - hoursLeft : 0
